@@ -1,6 +1,12 @@
-# x-twitter
+# x-twitter-api
 
-31-command Claude Code skill for X/Twitter. Post, search, engage, moderate — all from your terminal.
+31-command Claude Code/OpenClaw skill for X/Twitter. Post, search, engage, moderate — all from your terminal.
+
+## Installation
+
+```bash
+npx skills add https://github.com/tato418/x-twitter-api --skill x-twitter-api
+```
 
 ## Commands
 
@@ -85,6 +91,10 @@ X_ACCESS_TOKEN_SECRET=your_access_token_secret
 
 - Node.js 18+
 - X Developer account with OAuth 1.0a credentials
+
+## Credits
+
+- [alberduris](https://github.com/alberduris)
 
 ## License
 

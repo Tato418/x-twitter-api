@@ -1,7 +1,8 @@
 {
-  "name": "x-twitter-skill",
-  "version": "0.5.0",
-  "description": "31-command Claude Code skill for X/Twitter",
+  "name": "x-twitter-api",
+  "version": "1.0.0",
+  "description": "Interact with X (Twitter) API v2.",
+  "repository": "github:tato418/x-twitter-api",
   "license": "MIT",
   "type": "module",
   "scripts": {

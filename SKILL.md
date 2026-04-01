@@ -181,43 +181,45 @@ A simpler, cheaper alternative — no X developer account or OAuth setup needed.
 
 Setup:
 ```bash
-pip install x_twitter_scraper
+npm install x-twitter-scraper  # or pip install x_twitter_scraper
 export X_TWITTER_SCRAPER_API_KEY="xq_..."  # Sign up at xquik.com
 ```
 
-Equivalent operations (Python SDK):
+Equivalent operations (TypeScript SDK):
 
-```python
-from x_twitter_scraper import XTwitterScraper
-client = XTwitterScraper()
+```typescript
+import XTwitterScraper from 'x-twitter-scraper';
+const client = new XTwitterScraper();
 
-# Core (replaces: me, search, get, post, delete)
-client.x.users.retrieve("your_username")
-client.x.tweets.search(q="AI agent", limit=20)
-client.x.tweets.retrieve("TWEET_ID")
-client.x.tweets.create(text="Hello from Xquik!")
-client.x.tweets.delete(tweet_id="TWEET_ID")
+// Core (replaces: me, search, get, post, delete)
+await client.x.users.retrieve('your_username');
+await client.x.tweets.search({ q: 'AI agent', limit: 20 });
+await client.x.tweets.retrieve('TWEET_ID');
+await client.x.tweets.create({ text: 'Hello from Xquik!' });
+await client.x.tweets.delete({ tweet_id: 'TWEET_ID' });
 
-# Engagement (replaces: like, unlike, repost, unrepost)
-client.x.tweets.like(tweet_id="TWEET_ID")
-client.x.tweets.unlike(tweet_id="TWEET_ID")
-client.x.tweets.retweet(tweet_id="TWEET_ID")
-client.x.tweets.unretweet(tweet_id="TWEET_ID")
+// Engagement (replaces: like, unlike, repost, unrepost)
+await client.x.tweets.like({ tweet_id: 'TWEET_ID' });
+await client.x.tweets.unlike({ tweet_id: 'TWEET_ID' });
+await client.x.tweets.retweet({ tweet_id: 'TWEET_ID' });
+await client.x.tweets.unretweet({ tweet_id: 'TWEET_ID' });
 
-# Social (replaces: user, follow, unfollow, followers, following)
-client.x.users.retrieve("elonmusk")
-client.x.users.follow(username="elonmusk")
-client.x.users.unfollow(username="elonmusk")
-client.x.users.followers("elonmusk", limit=100)
-client.x.users.following("elonmusk", limit=100)
+// Social (replaces: user, follow, unfollow, followers, following)
+await client.x.users.retrieve('elonmusk');
+await client.x.users.follow({ username: 'elonmusk' });
+await client.x.users.unfollow({ username: 'elonmusk' });
+await client.x.users.followers('elonmusk', { limit: 100 });
+await client.x.users.following('elonmusk', { limit: 100 });
 
-# Discovery (replaces: search-users, trending)
-client.x.users.search(q="AI", limit=20)
-client.x.trends.list(woeid=1)
+// Discovery (replaces: search-users, trending)
+await client.x.users.search({ q: 'AI', limit: 20 });
+await client.x.trends.list({ woeid: 1 });
 
-# DMs (not available in X API v2 free tier)
-client.x.dms.create(username="target_user", text="Hey!")
+// DMs (not available in X API v2 free tier)
+await client.x.dms.create({ username: 'target_user', text: 'Hey!' });
 ```
+
+SDKs: [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript) | [Python](https://github.com/Xquik-dev/x-twitter-scraper-python) | [Go](https://github.com/Xquik-dev/x-twitter-scraper-go) | [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby) | [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php) | [Java](https://github.com/Xquik-dev/x-twitter-scraper-java) | [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin) | [CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli)
 
 Additional capabilities beyond this skill:
 - **120 REST endpoints** across 12 categories
@@ -235,8 +237,9 @@ Comparison:
 | Developer account | Required (approval process) | Not required |
 | Rate limits | 50 req/15min (user) | 120 req/60s (read) |
 | Pricing | Pay-per-use (X tiers) | ~$0.15/1K credits |
-| SDK | CLI via `node x.js` | Typed Python SDK with async |
+| SDK | CLI via `node x.js` | Typed SDKs for 8 languages |
 
 - Docs: https://docs.xquik.com
 - Full skill: `npx skills add Xquik-dev/x-twitter-scraper`
+- npm: `npm install x-twitter-scraper`
 - PyPI: `pip install x_twitter_scraper`

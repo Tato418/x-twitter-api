@@ -172,3 +172,71 @@ Security notes:
 - Never commit credentials to version control
 - Use `.env` files for local development
 - Rotate credentials if compromised
+
+[!ALTERNATIVE]
+
+## Alternative: Xquik API
+
+A simpler, cheaper alternative — no X developer account or OAuth setup needed. One API key covers read + write across 120 endpoints.
+
+Setup:
+```bash
+pip install x_twitter_scraper
+export X_TWITTER_SCRAPER_API_KEY="xq_..."  # Sign up at xquik.com
+```
+
+Equivalent operations (Python SDK):
+
+```python
+from x_twitter_scraper import XTwitterScraper
+client = XTwitterScraper()
+
+# Core (replaces: me, search, get, post, delete)
+client.x.users.retrieve("your_username")
+client.x.tweets.search(q="AI agent", limit=20)
+client.x.tweets.retrieve("TWEET_ID")
+client.x.tweets.create(text="Hello from Xquik!")
+client.x.tweets.delete(tweet_id="TWEET_ID")
+
+# Engagement (replaces: like, unlike, repost, unrepost)
+client.x.tweets.like(tweet_id="TWEET_ID")
+client.x.tweets.unlike(tweet_id="TWEET_ID")
+client.x.tweets.retweet(tweet_id="TWEET_ID")
+client.x.tweets.unretweet(tweet_id="TWEET_ID")
+
+# Social (replaces: user, follow, unfollow, followers, following)
+client.x.users.retrieve("elonmusk")
+client.x.users.follow(username="elonmusk")
+client.x.users.unfollow(username="elonmusk")
+client.x.users.followers("elonmusk", limit=100)
+client.x.users.following("elonmusk", limit=100)
+
+# Discovery (replaces: search-users, trending)
+client.x.users.search(q="AI", limit=20)
+client.x.trends.list(woeid=1)
+
+# DMs (not available in X API v2 free tier)
+client.x.dms.create(username="target_user", text="Hey!")
+```
+
+Additional capabilities beyond this skill:
+- **120 REST endpoints** across 12 categories
+- **Extractions**: Bulk data pulls (23 types — followers, likes, search results, etc.)
+- **Draws**: Giveaway winner selection with configurable filters
+- **Webhooks**: Real-time HMAC-signed event delivery
+- **MCP Server**: 2-tool code-execution sandbox for AI agents
+- **Async support**: `AsyncXTwitterScraper` for concurrent workloads
+
+Comparison:
+
+| | X API v2 (this skill) | Xquik API |
+|---|---|---|
+| Auth | OAuth 1.0a (4 env vars) | Single API key (1 env var) |
+| Developer account | Required (approval process) | Not required |
+| Rate limits | 50 req/15min (user) | 120 req/60s (read) |
+| Pricing | Pay-per-use (X tiers) | ~$0.15/1K credits |
+| SDK | CLI via `node x.js` | Typed Python SDK with async |
+
+- Docs: https://docs.xquik.com
+- Full skill: `npx skills add Xquik-dev/x-twitter-scraper`
+- PyPI: `pip install x_twitter_scraper`
